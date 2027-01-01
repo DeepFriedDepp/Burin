@@ -1,0 +1,94 @@
+{
+  "_about": "A knob rounded on both sides: machined from the top, turned over front to back, cut out from the bottom and held by tabs.",
+  "name": "knob_two_sided",
+  "job_type": "cnc3d",
+  "stock": {
+    "length": 64,
+    "width": 54,
+    "height": 11
+  },
+  "model": "../data/samples/two_sided_knob.stl",
+  "tool_library": "../data/tool_library.json",
+  "machine": "../data/machine_z1.json",
+  "stock_on_bed": {
+    "x": 60,
+    "y": 60
+  },
+  "material": {
+    "name1": "Wood",
+    "name2": "Hardwood"
+  },
+  "origin": {
+    "corner": "front_left",
+    "z": "top"
+  },
+  "routines": {
+    "embed": false
+  },
+  "operations": [
+    {
+      "type": "roughing",
+      "name": "Roughing top",
+      "tool": "flat_3175_12_metal",
+      "tool_number": 1,
+      "rpm": 12000,
+      "feed": 900,
+      "plunge_feed": 300,
+      "stepdown": 1,
+      "stepover": 1.2,
+      "stock_to_leave": 0.3,
+      "face": "first"
+    },
+    {
+      "type": "finishing",
+      "name": "Finishing top",
+      "tool": "ball_2mm",
+      "tool_number": 2,
+      "rpm": 12000,
+      "feed": 900,
+      "plunge_feed": 300,
+      "scallop": 0.01,
+      "face": "first"
+    },
+    {
+      "type": "roughing",
+      "name": "Roughing bottom",
+      "tool": "flat_3175_12_metal",
+      "tool_number": 1,
+      "rpm": 12000,
+      "feed": 900,
+      "plunge_feed": 300,
+      "stepdown": 1,
+      "stepover": 1.2,
+      "stock_to_leave": 0.3,
+      "face": "second"
+    },
+    {
+      "type": "finishing",
+      "name": "Finishing bottom",
+      "tool": "ball_2mm",
+      "tool_number": 2,
+      "rpm": 12000,
+      "feed": 900,
+      "plunge_feed": 300,
+      "scallop": 0.01,
+      "face": "second"
+    },
+    {
+      "type": "cutout",
+      "name": "Cut out",
+      "tool": "flat_3175_12_metal",
+      "tool_number": 1,
+      "rpm": 12000,
+      "feed": 600,
+      "plunge_feed": 200,
+      "stepdown": 1,
+      "ramp_angle": 3,
+      "face": "second"
+    }
+  ],
+  "two_sided": {
+    "turn": "front_to_back",
+    "line_up": "corner"
+  }
+}

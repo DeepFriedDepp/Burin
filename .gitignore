@@ -1,0 +1,12 @@
+# build output
+/cam/build/
+/cam/build_log.txt
+/build/
+/out/
+/dist/
+__pycache__/
+*.pyc
+
+# your own files: job inputs, the imported Makera bit library, analysis output
+/inputs/
+/research/

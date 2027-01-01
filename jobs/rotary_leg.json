@@ -1,0 +1,15 @@
+{
+  "_about": "4th axis. A turned leg with a square block, carved all round and held at both ends. UNVERIFIED on the machine: run the rotary test file first.",
+  "name": "rotary_leg",
+  "job_type": "rotary4",
+  "stock": { "length": 100, "width": 20, "height": 20 },
+  "model": "../data/samples/turned_leg.stl",
+  "tool_library": "../data/tool_library.json",
+  "material": { "name1": "Wood", "name2": "Hardwood" },
+  "rotary": { "square": false, "core": 0, "trench": 0, "stub": 0, "chuck_diameter": 0, "tailstock_diameter": 0, "reversed": false, "direction_tested": false },
+  "operations": [
+    { "type": "roughing", "name": "Rotary Roughing", "tool": "flat_3175_12_metal", "tool_number": 1, "rpm": 12000, "feed": 900, "plunge_feed": 300,
+      "stepdown": 1, "stepover": 1.2, "stock_to_leave": 0.3 },
+    { "type": "finishing", "name": "Rotary Finishing", "tool": "ball_2mm", "tool_number": 2, "rpm": 12000, "feed": 900, "plunge_feed": 300, "scallop": 0.01 }
+  ]
+}

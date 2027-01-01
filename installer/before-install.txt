@@ -1,0 +1,9 @@
+Burin is unofficial. It is not affiliated with, endorsed by or supported by Makera.
+
+A CNC can break bits, damage the machine and hurt you. You use Burin at your own risk. There is no warranty.
+
+Stay beside the machine, try new kinds of job on scrap first, and know where the stop button is.
+
+The safety check is a help, not a guarantee. The machine data was measured on one Z1; yours may differ.
+
+Burin is free software under the GNU General Public License, version 3. The source code is at https://github.com/DeepFriedDepp/Burin

@@ -1,0 +1,65 @@
+{
+  "_about": "Makera Z1 bed and keep-out zones for the checker. Bed coordinates: X right, Y back, origin at the front-left corner of the bed plate (work area), Z0 = bed / wasteboard top. Every value was measured on ONE machine (calipers where stated, the rest from top-down photos with a steel rule, +-1-2 mm) or read from that machine's config.txt: check them on yours. Each value names its source.",
+  "name": "Makera Z1",
+  "bed": {"x": 200, "y": 200, "source": "Measured on one machine: photo with a steel rule, both axes (200.5 / ~200 mm)"},
+  "clearance": 2,
+  "bracket": {
+    "x": 0, "y": 0,
+    "arm_x": 100, "arm_y": 100,
+    "width": 15,
+    "height": 4.94,
+    "clearance": 0.2,
+    "measured": true,
+    "source": "Measured on one machine: thickness 4.94 mm by caliper; arms 101.5 x 15.7 mm from a photo (rounded to a 100 x 15 bracket); outer corner on the plate's front-left corner (photo); inside corner = anchor 1 at bed (15, 15)",
+    "anchor1_machine": {"x": -189.55, "y": -193.83, "config_x": -189.55, "config_y": -193.83, "measured": false, "source": "config.txt of the measured machine (anchor1_x / anchor1_y in its coordinate section); the firmware's own default is -192.4 / -194.3"},
+    "note": "The L-bracket. On for new jobs: the stock against it is the default placement."
+  },
+  "reach": {
+    "_about": "Soft limits of the tool centre in machine coordinates. The firmware halts on a move below *_min or above *_max (homed axes, not while probing). Reach on the plate = anchor 1 (bracket inside corner) + (limit - anchor1).",
+    "enabled": true,
+    "x_min": -207.0, "y_min": -206.0, "z_min": -102.0,
+    "x_max": -1.0, "y_max": -1.0, "z_max": -1.0,
+    "min_source": "config.txt of the measured machine (soft_endstop.x_min / y_min / z_min, enabled)",
+    "max_source": "firmware source v1.1.2 (the soft-endstop maximum is fixed at -1 mm in the code; no config key sets it)",
+    "plate_tol": 1.0,
+    "plate_tol_source": "the bed plate's corner is tied to anchor 1 only through the bracket's position on the plate, measured from a photo (+-1-2 mm): placements measured from the plate's edges keep 1 mm more reach",
+    "x_max_rate": 1200, "y_max_rate": 1200, "z_max_rate": 600, "acceleration": 150,
+    "rates_source": "config.txt of the measured machine (alpha / beta / gamma_max_rate, acceleration)"
+  },
+  "clearance_position": {"x": -11.6, "y": -14.6, "z": -3.0, "source": "config.txt of the measured machine (coordinate.clearance_x / _y / _z); the firmware default file has Z -1"},
+  "tool_sensor_point": {"x": 196, "y": 196, "source": "Firmware: anchor 1 + (181, 181) = (196, 196); the photo puts the pad within ~2 mm of it, so the firmware value is used"},
+  "clamp": {
+    "length": 65.08, "width": 18, "thickness": 5.07,
+    "screw_head": 6, "screw_head_measured": false,
+    "source": "Measured on one machine: length 65.08 and thickness 5.07 mm by caliper, width ~18 mm from a photo. Screw head ASSUMED 6 mm above the clamp (not measured): stack 11.07 mm above whatever the clamp sits on"
+  },
+  "probe_stylus": {"diameter": 2, "measured": false, "source": "Not measured: 2 mm firmware default, UNVERIFIED (unused while the machine maker's app does the probing)"},
+  "keepouts": [
+    {
+      "id": "tool_sensor",
+      "name": "tool-length sensor",
+      "x_min": 180, "x_max": 200.5,
+      "y_min": 180, "y_max": 200.5,
+      "z_top": null,
+      "measured": true,
+      "note": "Housing ~20 x 20 mm in the back-right corner of the plate (photo), widened to hold the 9.00 mm pad (caliper) at the firmware point (196, 196): X/Y 180-200.5. Every tool part keeps the machine clearance (2 mm) from it, so the keep-out is the housing + 2 mm. Height NOT measured: full-height column (nothing may pass over it)."
+    }
+  ],
+  "facts": [
+    {"item": "Bed plate / work area", "value": "200 x 200 mm, origin = plate front-left corner", "status": "Measured", "source": "photo, both axes (200.5 / ~200)"},
+    {"item": "L-bracket arms", "value": "100 mm long, 15 mm wide, outer corner on the plate's front-left corner", "status": "Measured", "source": "photo (101.5 x 15.7); matches a 100 x 15 bracket"},
+    {"item": "L-bracket thickness", "value": "4.94 mm", "status": "Measured", "source": "caliper"},
+    {"item": "L-bracket inside corner (anchor 1)", "value": "bed (15, 15)", "status": "Measured", "source": "photo"},
+    {"item": "Anchor 1 in machine coordinates", "value": "-189.55, -193.83", "status": "Config", "source": "config.txt of the measured machine (the firmware default is -192.4, -194.3); Machine > Calibrate reach measures it"},
+    {"item": "Soft limits, minimum (tool centre)", "value": "X -207.0, Y -206.0, Z -102.0 (machine), enabled", "status": "Config", "source": "config.txt of the measured machine"},
+    {"item": "Soft limits, maximum (tool centre)", "value": "X -1, Y -1, Z -1 (machine)", "status": "Firmware", "source": "firmware source v1.1.2 (fixed in the code)"},
+    {"item": "Reach on the bed plate (tool centre)", "value": "X -2.45 .. 203.55, Y 2.83 .. 207.83: the front 2.83 mm of the plate is out of reach", "status": "Unverified", "source": "config + bracket position on the plate (photo); 1 mm kept for placements not against the bracket"},
+    {"item": "Axis max rates", "value": "X 1200, Y 1200, Z 600 mm/min; acceleration 150 mm/s2", "status": "Config", "source": "config.txt of the measured machine"},
+    {"item": "Tool-length sensor pad", "value": "9.00 mm at (196, 196)", "status": "Measured", "source": "caliper for the diameter; position: firmware anchor 1 + (181, 181), photo within ~2 mm"},
+    {"item": "Tool-length sensor housing", "value": "about 20 x 20 mm, back-right corner; keep-out = housing + 2 mm", "status": "Measured", "source": "photo"},
+    {"item": "Tool-length sensor height", "value": "not measured: full-height keep-out column", "status": "Unverified", "source": "-"},
+    {"item": "Clamp bar", "value": "65.08 x 18 x 5.07 mm", "status": "Measured", "source": "caliper (length, thickness), photo (width)"},
+    {"item": "Clamp screw head", "value": "6 mm above the clamp (stack 11.07 mm)", "status": "Assumed", "source": "not measured"},
+    {"item": "Probe stylus", "value": "2 mm", "status": "Unverified", "source": "firmware default; unused while the machine maker's app does the probing"}
+  ]
+}

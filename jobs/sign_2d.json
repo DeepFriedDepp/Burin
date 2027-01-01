@@ -1,0 +1,20 @@
+{
+  "_about": "V-carve sample: a star and a letter Z carved with the 30 deg V-bit (1.5 mm depth limit), the border chamfered and cut out with tabs.",
+  "name": "sign_2d",
+  "job_type": "cnc2d",
+  "stock": {"length": 76, "width": 46, "height": 6},
+  "design": "../data/samples/sign_2d.svg",
+  "design_placement": "centre",
+  "tool_library": "../data/tool_library.json",
+  "machine": "../data/machine_z1.json",
+  "stock_on_bed": {"x": 20, "y": 20},
+  "material": {"name1": "Wood", "name2": "Hardwood"},
+  "operations": [
+    {"type": "vcarve", "name": "Carve star and Z", "tool": "vbit_30deg_0p3", "tool_number": 2, "shapes": [2, 3],
+     "depth": 1.5, "rpm": 12000, "feed": 800, "plunge_feed": 300},
+    {"type": "chamfer", "name": "Border chamfer", "tool": "chamfer_90_3175", "tool_number": 3, "shapes": [1], "side": "outside",
+     "chamfer_width": 0.8, "stepdown": 0.8, "rpm": 12000, "feed": 600, "plunge_feed": 200},
+    {"type": "contour", "name": "Cut out", "tool": "flat_3175_12_metal", "tool_number": 1, "shapes": [1], "side": "outside",
+     "depth": 6, "stepdown": 1.5, "ramp_angle": 3, "tabs": 4, "tab_width": 4, "tab_height": 1.5, "rpm": 10000, "feed": 800, "plunge_feed": 200}
+  ]
+}

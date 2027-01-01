@@ -1,0 +1,21 @@
+{
+  "_about": "config.txt parsing (lines 'key value  # comment'): anchor 1, soft limits, axis rates, machine name. Synthetic text written for these tests (only the key names are the machine's); anchor 1 and the soft limits of the first vector are those of data/machine_z1.json, the other values are made up. null = key must be absent.",
+  "vectors": [
+    {
+      "name": "tabs and trailing comments",
+      "text": "## test file for the golden vectors\n# Coordinates\ncoordinate.anchor1_x -189.55\t\t# anchor one, X (test)\ncoordinate.anchor1_y -193.83\t\t# anchor one, Y (test)\ncoordinate.anchor2_offset_x 80.25\ncoordinate.anchor2_offset_y 40.75\n\nsoft_endstop.enable true   # on\nsoft_endstop.x_min -207.0\nsoft_endstop.y_min -206.0\nsoft_endstop.z_min -102.0\nalpha_max_rate 1500.0 \t# X\nbeta_max_rate 1400.0\ngamma_max_rate 700.0\nwifi.machine_name TEST_MACHINE_01\n",
+      "expect": {
+        "coordinate.anchor1_x": -189.55, "coordinate.anchor1_y": -193.83,
+        "coordinate.anchor2_offset_x": 80.25, "coordinate.anchor2_offset_y": 40.75,
+        "soft_endstop.enable": "true", "soft_endstop.x_min": -207.0, "soft_endstop.y_min": -206.0, "soft_endstop.z_min": -102.0,
+        "alpha_max_rate": 1500.0, "beta_max_rate": 1400.0, "gamma_max_rate": 700.0,
+        "wifi.machine_name": "TEST_MACHINE_01"
+      }
+    },
+    {
+      "name": "CRLF line ends, a commented-out key",
+      "text": "coordinate.anchor1_x -181.25\r\ncoordinate.anchor1_y -183.75\r\n#coordinate.anchor1_x -1.0\r\n  # indented comment\r\nsoft_endstop.enable false\r\n",
+      "expect": { "coordinate.anchor1_x": -181.25, "coordinate.anchor1_y": -183.75, "soft_endstop.enable": "false", "soft_endstop.x_min": null }
+    }
+  ]
+}

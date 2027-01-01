@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Burin thread sample: 50 x 30 mm plate. 1 outline, 2-3 holes for M3 (2.5 mm), 4-5 holes for M5 (4.2 mm). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="50mm" height="30mm" viewBox="0 0 50 30">
+  <rect id="outline" x="0" y="0" width="50" height="30" rx="3" ry="3" fill="none" stroke="black" stroke-width="0.2"/>
+  <circle id="m3_left" cx="8" cy="15" r="1.25" fill="none" stroke="black" stroke-width="0.2"/>
+  <circle id="m3_right" cx="42" cy="15" r="1.25" fill="none" stroke="black" stroke-width="0.2"/>
+  <circle id="m5_left" cx="19" cy="15" r="2.1" fill="none" stroke="black" stroke-width="0.2"/>
+  <circle id="m5_right" cx="31" cy="15" r="2.1" fill="none" stroke="black" stroke-width="0.2"/>
+</svg>

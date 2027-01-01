@@ -1,0 +1,66 @@
+{
+  "_about": "A bean-shaped relief whose edge rounds over, cut out along its own outline and held by tabs.",
+  "name": "pebble_cutout",
+  "job_type": "relief3d",
+  "stock": {
+    "length": 74,
+    "width": 60,
+    "height": 6,
+    "margin": 13
+  },
+  "model": "../data/samples/pebble.stl",
+  "placement": "top",
+  "outside": "stock_top",
+  "tool_library": "../data/tool_library.json",
+  "machine": "../data/machine_z1.json",
+  "stock_on_bed": {
+    "x": 60,
+    "y": 60
+  },
+  "material": {
+    "name1": "Wood",
+    "name2": "Hardwood"
+  },
+  "origin": {
+    "corner": "front_left",
+    "z": "top"
+  },
+  "routines": {
+    "embed": false
+  },
+  "operations": [
+    {
+      "type": "roughing",
+      "name": "Roughing",
+      "tool": "flat_3175_12_metal",
+      "tool_number": 1,
+      "rpm": 12000,
+      "feed": 900,
+      "plunge_feed": 300,
+      "stepdown": 1,
+      "stepover": 1.2,
+      "stock_to_leave": 0.3
+    },
+    {
+      "type": "finishing",
+      "name": "Finishing",
+      "tool": "ball_2mm",
+      "tool_number": 2,
+      "rpm": 12000,
+      "feed": 900,
+      "plunge_feed": 300,
+      "scallop": 0.01
+    },
+    {
+      "type": "cutout",
+      "name": "Cut out",
+      "tool": "flat_3175_12_metal",
+      "tool_number": 1,
+      "rpm": 12000,
+      "feed": 600,
+      "plunge_feed": 200,
+      "stepdown": 1,
+      "ramp_angle": 3
+    }
+  ]
+}

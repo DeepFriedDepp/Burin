@@ -1,0 +1,19 @@
+{
+  "_about": "Thread milling: two M3 and two M5 threads in an 8 mm Delrin plate. M3 holes are drilled 2.5 mm; M5 holes are milled to 4.2 mm. Feeds are conservative hand values: check them for your bits.",
+  "name": "thread_plate",
+  "job_type": "cnc2d",
+  "stock": {"length": 66, "width": 46, "height": 8},
+  "design": "../data/samples/thread_plate.svg",
+  "design_placement": "centre",
+  "tool_library": "../data/tool_library.json",
+  "machine": "../data/machine_z1.json",
+  "stock_on_bed": {"x": 20, "y": 20},
+  "material": {"name1": "Plastic", "name2": "Delrin"},
+  "operations": [
+    {"type": "drill", "name": "M3 holes", "tool": "drill_2p5", "tool_number": 1, "shapes": [2, 3], "depth": 8, "peck": 2, "rpm": 10000, "feed": 300, "plunge_feed": 100},
+    {"type": "contour", "name": "M5 holes", "tool": "flat_3175_12_metal", "tool_number": 2, "shapes": [4, 5], "side": "inside", "depth": 8, "ramp_angle": 3, "stepdown": 1, "rpm": 12000, "feed": 600, "plunge_feed": 200},
+    {"type": "thread", "name": "M3 threads", "tool": "thread_m3", "tool_number": 3, "shapes": [2, 3], "depth": 6.5, "passes": 2, "rpm": 10000, "feed": 200, "plunge_feed": 100},
+    {"type": "thread", "name": "M5 threads", "tool": "thread_m5", "tool_number": 4, "shapes": [4, 5], "depth": 7.5, "passes": 2, "rpm": 10000, "feed": 200, "plunge_feed": 100},
+    {"type": "contour", "name": "Cut out", "tool": "flat_3175_12_metal", "tool_number": 2, "shapes": [1], "side": "outside", "depth": 8, "ramp_angle": 3, "tabs": 4, "tab_width": 4, "tab_height": 1.5, "stepdown": 1, "rpm": 12000, "feed": 600, "plunge_feed": 200}
+  ]
+}

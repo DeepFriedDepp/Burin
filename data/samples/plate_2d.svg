@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Burin 2D sample: 80 x 60 mm plate. Shapes in order: 1 outline, 2-5 mounting holes (3.175 mm),
+     6 pocket (30 x 20, r3 corners), 7 round cut-out (12 mm), 8 engraved wave. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="80mm" height="60mm" viewBox="0 0 80 60">
+  <rect id="outline" x="0" y="0" width="80" height="60" rx="4" ry="4" fill="none" stroke="black" stroke-width="0.2"/>
+  <circle id="hole_fl" cx="6" cy="54" r="1.5875" fill="none" stroke="black" stroke-width="0.2"/>
+  <circle id="hole_fr" cx="74" cy="54" r="1.5875" fill="none" stroke="black" stroke-width="0.2"/>
+  <circle id="hole_bl" cx="6" cy="6" r="1.5875" fill="none" stroke="black" stroke-width="0.2"/>
+  <circle id="hole_br" cx="74" cy="6" r="1.5875" fill="none" stroke="black" stroke-width="0.2"/>
+  <rect id="pocket" x="12" y="14" width="30" height="20" rx="3" ry="3" fill="none" stroke="black" stroke-width="0.2"/>
+  <circle id="cutout" cx="60" cy="24" r="6" fill="none" stroke="black" stroke-width="0.2"/>
+  <path id="wave" d="M 14 46 C 20 40, 26 52, 32 46 S 44 40, 50 46 S 62 52, 66 46" fill="none" stroke="black" stroke-width="0.2"/>
+</svg>

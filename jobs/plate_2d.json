@@ -1,0 +1,24 @@
+{
+  "_about": "2D CNC sample on data/samples/plate_2d.svg: drill 4 holes, pocket, round cut-out, engrave, cut the plate out with tabs. Feeds are conservative hand values for hardwood.",
+  "name": "plate_2d",
+  "job_type": "cnc2d",
+  "stock": {"length": 90, "width": 70, "height": 6},
+  "design": "../data/samples/plate_2d.svg",
+  "design_placement": "centre",
+  "tool_library": "../data/tool_library.json",
+  "machine": "../data/machine_z1.json",
+  "stock_on_bed": {"x": 20, "y": 20},
+  "material": {"name1": "Wood", "name2": "Hardwood"},
+  "operations": [
+    {"type": "drill", "name": "Holes", "tool": "flat_3175_12_metal", "tool_number": 1, "shapes": [2, 3, 4, 5],
+     "depth": 6, "peck": 2, "rpm": 10000, "feed": 800, "plunge_feed": 200},
+    {"type": "pocket", "name": "Pocket", "tool": "flat_3175_12_metal", "tool_number": 1, "shapes": [6],
+     "depth": 2, "stepdown": 1, "stepover": 1.2, "rpm": 10000, "feed": 800, "plunge_feed": 200},
+    {"type": "contour", "name": "Round cut-out", "tool": "flat_3175_12_metal", "tool_number": 1, "shapes": [7], "side": "inside",
+     "depth": 6, "stepdown": 1, "rpm": 10000, "feed": 800, "plunge_feed": 200},
+    {"type": "engrave", "name": "Wave", "tool": "vbit_30deg_0p3", "tool_number": 2, "shapes": [8],
+     "depth": 0.3, "stepdown": 0.3, "rpm": 12000, "feed": 600, "plunge_feed": 200},
+    {"type": "contour", "name": "Cut out", "tool": "flat_3175_12_metal", "tool_number": 1, "shapes": [1], "side": "outside",
+     "depth": 6, "stepdown": 1, "tabs": 4, "tab_width": 4, "tab_height": 1.5, "rpm": 10000, "feed": 800, "plunge_feed": 200}
+  ]
+}

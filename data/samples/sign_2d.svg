@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Burin 2D sample for V-carve and chamfer: 1 border (rounded rect), 2 star, 3 letter Z -->
+<svg xmlns="http://www.w3.org/2000/svg" width="70mm" height="40mm" viewBox="0 0 70 40">
+  <rect id="border" x="1" y="1" width="68" height="38" rx="3" ry="3" fill="none" stroke="black" stroke-width="0.2"/>
+  <path id="star" d="M 20.0000 6.0000 L 16.4733 15.1459 L 6.6852 15.6738 L 14.2937 21.8541 L 11.7710 31.3262 L 20.0000 26.0000 L 28.2290 31.3262 L 25.7063 21.8541 L 33.3148 15.6738 L 23.5267 15.1459 Z" fill="none" stroke="black" stroke-width="0.2"/>
+  <path id="letter_z" d="M 40 8 L 62 8 L 62 13 L 49 27 L 62 27 L 62 32 L 40 32 L 40 27 L 53 13 L 40 13 Z" fill="none" stroke="black" stroke-width="0.2"/>
+</svg>

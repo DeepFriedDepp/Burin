@@ -1,0 +1,126 @@
+{
+  "_about": "Burin's own bit list. Lengths in mm; null = not measured. stickout = tip to the underside of the stop collar. The numbers are nominal or were measured on one bit: check them against your own bits. A stick-out marked stickout_example is only an example and does not count as a bit you own. The presets are conservative starting feeds for hardwood and Delrin that have not been tried on a machine: check them.",
+  "tools": [
+    {
+      "id": "flat_3175_12_metal",
+      "makera_id": "112111313812",
+      "name": "Single-flute end mill 3.175 x 12 mm (1/8 in shank)",
+      "type": "flat",
+      "tip_diameter": 3.175,
+      "cutting_length": 12.0,
+      "shank_diameter": 3.175,
+      "stickout": 18.88,
+      "stickout_example": true,
+      "stickout_source": "example measured on one bit: check yours",
+      "collar": {"diameter": null, "height": null},
+      "holder": {"collet_nut_diameter": null, "collet_nut_height": null},
+      "presets": {
+        "Hardwood": {"rpm": 12000, "feed": 800, "plunge_feed": 200, "stepdown": 1.0, "stepover": 1.2},
+        "Delrin": {"rpm": 12000, "feed": 600, "plunge_feed": 200, "stepdown": 1.0, "stepover": 1.2}
+      }
+    },
+    {
+      "id": "vbit_30deg_0p3",
+      "makera_id": "122111033830",
+      "name": "30 deg engraving V-bit, 0.3 mm tip (1/8 in shank)",
+      "type": "vbit",
+      "tip_diameter": 0.3,
+      "included_angle_deg": 30,
+      "cutting_length": 5.0,
+      "cutting_length_source": "nominal, not measured",
+      "shank_diameter": 3.175,
+      "stickout": null,
+      "collar": {"diameter": null, "height": null},
+      "holder": {"collet_nut_diameter": null, "collet_nut_height": null},
+      "presets": {
+        "Hardwood": {"rpm": 12000, "feed": 600, "plunge_feed": 200, "stepdown": 0.3, "stepover": 0.15},
+        "Delrin": {"rpm": 12000, "feed": 500, "plunge_feed": 200, "stepdown": 0.3, "stepover": 0.15}
+      }
+    },
+    {
+      "id": "ball_2mm",
+      "name": "2 mm ball-nose end mill (1/8 in shank)",
+      "type": "ball",
+      "tip_diameter": 2.0,
+      "shank_diameter": 3.175,
+      "cutting_length": 12.0,
+      "shoulder_length": 15.0,
+      "stickout": null,
+      "collar": {"diameter": null, "height": null},
+      "holder": {"collet_nut_diameter": null, "collet_nut_height": null},
+      "presets": {
+        "Hardwood": {"rpm": 12000, "feed": 700, "plunge_feed": 200, "stepdown": 0.8, "stepover": 1.0},
+        "Delrin": {"rpm": 12000, "feed": 600, "plunge_feed": 200, "stepdown": 0.8, "stepover": 1.0}
+      }
+    },
+    {
+      "id": "chamfer_90_3175",
+      "name": "90 deg chamfer bit, 3.175 mm (1/8 in shank)",
+      "type": "chamfer",
+      "tip_diameter": 0.2,
+      "included_angle_deg": 90,
+      "max_diameter": 3.175,
+      "shank_diameter": 3.175,
+      "cutting_length": 3.0,
+      "shoulder_length": 12.0,
+      "stickout": null,
+      "collar": {"diameter": null, "height": null},
+      "holder": {"collet_nut_diameter": null, "collet_nut_height": null},
+      "presets": {
+        "Hardwood": {"rpm": 12000, "feed": 600, "plunge_feed": 200, "stepdown": 0.5, "stepover": 0.1},
+        "Delrin": {"rpm": 12000, "feed": 500, "plunge_feed": 200, "stepdown": 0.5, "stepover": 0.1}
+      }
+    },
+    {
+      "id": "drill_2p5",
+      "name": "2.5 mm twist drill (1/8 in shank)",
+      "type": "drill",
+      "tip_diameter": 2.5,
+      "included_angle_deg": 118,
+      "shank_diameter": 3.175,
+      "cutting_length": 12.0,
+      "shoulder_length": 14.0,
+      "stickout": null,
+      "collar": {"diameter": null, "height": null},
+      "holder": {"collet_nut_diameter": null, "collet_nut_height": null},
+      "presets": {
+        "Hardwood": {"rpm": 10000, "feed": 300, "plunge_feed": 100, "stepdown": 2.0, "stepover": 1.0},
+        "Delrin": {"rpm": 10000, "feed": 300, "plunge_feed": 100, "stepdown": 2.0, "stepover": 1.0}
+      }
+    },
+    {
+      "id": "thread_m3",
+      "name": "M3 thread mill, 0.5 mm pitch (1/8 in shank)",
+      "type": "thread_mill",
+      "tip_diameter": 2.35,
+      "shank_diameter": 3.175,
+      "cutting_length": 8.0,
+      "shoulder_length": 8.0,
+      "thread": {"spec": 3.0, "pitch": 0.5, "drill_diameter": 2.5, "angle_deg": 60},
+      "stickout": null,
+      "collar": {"diameter": null, "height": null},
+      "holder": {"collet_nut_diameter": null, "collet_nut_height": null},
+      "presets": {
+        "Hardwood": {"rpm": 10000, "feed": 200, "plunge_feed": 100, "stepdown": 0.5, "stepover": 0.5},
+        "Delrin": {"rpm": 10000, "feed": 200, "plunge_feed": 100, "stepdown": 0.5, "stepover": 0.5}
+      }
+    },
+    {
+      "id": "thread_m5",
+      "name": "M5 thread mill, 0.8 mm pitch (1/8 in shank)",
+      "type": "thread_mill",
+      "tip_diameter": 3.8,
+      "shank_diameter": 3.175,
+      "cutting_length": 10.0,
+      "shoulder_length": 10.0,
+      "thread": {"spec": 5.0, "pitch": 0.8, "drill_diameter": 4.2, "angle_deg": 60},
+      "stickout": null,
+      "collar": {"diameter": null, "height": null},
+      "holder": {"collet_nut_diameter": null, "collet_nut_height": null},
+      "presets": {
+        "Hardwood": {"rpm": 10000, "feed": 200, "plunge_feed": 100, "stepdown": 0.8, "stepover": 0.8},
+        "Delrin": {"rpm": 10000, "feed": 200, "plunge_feed": 100, "stepdown": 0.8, "stepover": 0.8}
+      }
+    }
+  ]
+}
